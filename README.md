@@ -56,5 +56,3 @@ Add Claude and OpenAI using a shared server-sent events reader and provider-spec
 ## Experiment prompt
 
 > In one sentence, describe a fictional robot that sorts blue and green blocks.
-
-Use Kaggle Secrets or local environment variables for API credentials.
