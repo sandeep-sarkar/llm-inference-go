@@ -1,6 +1,6 @@
 # LLM Inference in Go
 
-A Go learning project for streaming the same synthetic prompt through Ollama, Claude, and OpenAI. The project measures client-observed time to first text and end-to-end latency alongside provider-reported token usage.
+A Go project for streaming the same synthetic prompt through Ollama. The project measures client-observed time to first text and end-to-end latency alongside provider-reported token usage.
 
 ## Testing
 
@@ -64,10 +64,6 @@ Each run sent the same prompt. The client recorded these timings, and Ollama rep
 | Repeat 4 | 87 ms | 913 ms | 43 |
 
 Across the four repeat runs, median time to first text was **182 ms** and median end-to-end latency was **897 ms**. Output length varied from 34 to 43 tokens. These measurements include the network round trip through the SSH tunnel.
-
-## Next providers
-
-Add Claude and OpenAI using a shared server-sent events reader and provider-specific event handling.
 
 ## Experiment prompt
 
