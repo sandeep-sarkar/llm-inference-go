@@ -49,6 +49,22 @@ During a live request, `nvidia-smi` showed Ollama's `llama-server` using about 2
 
 ![nvidia-smi during Ollama inference, showing 44% GPU utilization and 2,504 MiB of VRAM used by llama-server](docs/ollama-gpu-usage.webp)
 
+## Ollama results
+
+The Go client ran on a Mac and reached Ollama on an Ubuntu laptop through an SSH tunnel over Wi-Fi. Ollama ran `llama3.2:3b` (Q4_K_M) entirely on a GeForce GTX 1650 with 4 GiB of VRAM and a 4,096-token context window.
+
+Each run sent the same prompt. The client recorded these timings, and Ollama reported the output token count.
+
+| Run | Time to first text | End-to-end latency | Output tokens |
+| --- | ---: | ---: | ---: |
+| Initial sample | 2,856 ms | 3,775 ms | 48 |
+| Repeat 1 | 174 ms | 881 ms | 37 |
+| Repeat 2 | 212 ms | 858 ms | 34 |
+| Repeat 3 | 190 ms | 956 ms | 40 |
+| Repeat 4 | 87 ms | 913 ms | 43 |
+
+Across the four repeat runs, median time to first text was **182 ms** and median end-to-end latency was **897 ms**. Output length varied from 34 to 43 tokens. These measurements include the network round trip through the SSH tunnel.
+
 ## Next providers
 
 Add Claude and OpenAI using a shared server-sent events reader and provider-specific event handling.
