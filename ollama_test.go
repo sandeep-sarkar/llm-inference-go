@@ -13,7 +13,11 @@ func TestReadOllamaStream(t *testing.T) {
 	}
 	defer stream.Close()
 
-	text, count, err := readOllamaStream(stream)
+	firstTextCalls := 0
+
+	text, count, err := readOllamaStream(stream, func() {
+		firstTextCalls++
+	})
 
 	if err != nil {
 		t.Fatal(err)
@@ -31,7 +35,7 @@ func TestReadOllamaStream(t *testing.T) {
 func TestReadOllamaStreamInterrupted(t *testing.T) {
 	stream := strings.NewReader(`{"response":"The", "done":false}` + "\n")
 
-	if _, _, err := readOllamaStream(stream); err == nil {
+	if _, _, err := readOllamaStream(stream, nil); err == nil {
 		t.Fatal("expected an error when the stream ends before done")
 	}
 }

@@ -14,7 +14,7 @@ type OllamaChunk struct {
 	EvalCount int    `json:"eval_count"`
 }
 
-func readOllamaStream(r io.Reader) (string, int, error) {
+func readOllamaStream(r io.Reader, onFirstText func()) (string, int, error) {
 	scanner := bufio.NewScanner(r)
 	var text strings.Builder
 
@@ -22,6 +22,10 @@ func readOllamaStream(r io.Reader) (string, int, error) {
 		var chunk OllamaChunk
 		if err := json.Unmarshal(scanner.Bytes(), &chunk); err != nil {
 			return "", 0, fmt.Errorf("decode Ollama chunk: %w", err)
+		}
+
+		if onFirstText != nil && text.Len() == 0 && chunk.Response != "" {
+			onFirstText()
 		}
 
 		text.WriteString(chunk.Response)
